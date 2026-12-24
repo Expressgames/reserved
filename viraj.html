@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>This link is currently reserved</title>
+
+    <!-- Google Fonts: Google Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind Configuration to integrate Google Sans and custom tokens -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Google Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        gBlue: {
+                            DEFAULT: '#1a73e8',
+                            hover: '#1557b0',
+                            soft: '#e8f0fe',
+                            tint: '#d2e3fc'
+                        },
+                        gInk: '#202124',
+                        gMuted: '#5f6368',
+                        gBorder: '#e8eaed',
+                        gSurface: '#f8f9fa',
+                        gHover: '#f1f3f4',
+                        gGreen: {
+                            DEFAULT: '#188038',
+                            soft: '#e6f4ea'
+                        }
+                    },
+                    boxShadow: {
+                        'g-card': '0 1px 2px 0 rgba(60,64,67,0.06), 0 8px 32px 0 rgba(60,64,67,0.06)',
+                        'g-btn': '0 1px 2px 0 rgba(26,115,232,0.22), 0 2px 6px 2px rgba(26,115,232,0.1)',
+                        'g-toast': '0 4px 16px rgba(32,33,36,0.18)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Enforce Google Sans across all elements */
+        * {
+            font-family: 'Google Sans', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Ultra-subtle airy mesh background inspired by Google's light aesthetic */
+        body {
+            background-color: #f8f9fa;
+            background-image:
+                radial-gradient(at 15% 15%, rgba(210, 227, 252, 0.45) 0px, transparent 50%),
+                radial-gradient(at 85% 20%, rgba(232, 240, 254, 0.55) 0px, transparent 45%),
+                radial-gradient(at 50% 90%, rgba(230, 244, 234, 0.35) 0px, transparent 50%);
+            background-attachment: fixed;
+        }
+
+        /* Gentle fade-in-up entrance animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(14px) scale(0.99);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .animate-entrance {
+            animation: fadeInUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Smooth pulsing dot animation */
+        @keyframes softPulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.25);
+                opacity: 0.65;
+            }
+        }
+
+        .pulse-dot {
+            animation: softPulse 2.4s ease-in-out infinite;
+        }
+
+        /* Toast transition */
+        #toast {
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+        }
+    </style>
+</head>
+<body class="min-h-screen w-full flex flex-col items-center justify-between px-4 py-8 sm:px-6 text-gInk selection:bg-gBlue-soft selection:text-gBlue">
+
+    <!-- Top spacer to keep card visually balanced -->
+    <div class="h-4 sm:h-6"></div>
+
+    <!-- Main Centered Card -->
+    <main class="w-full max-w-[540px] animate-entrance">
+        <div class="bg-white/90 backdrop-blur-md border border-gBorder rounded-[28px] shadow-g-card px-7 py-10 sm:px-12 sm:py-12 text-center">
+
+            <!-- Subtle Status Pill -->
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gBlue-soft/80 border border-gBlue-tint/60 text-gBlue text-xs sm:text-[13px] font-medium tracking-wide mb-7">
+                <span class="w-2 h-2 rounded-full bg-gBlue pulse-dot"></span>
+                <span>Reserved</span>
+            </div>
+
+            <!-- Minimalist Google-style Icon Container -->
+            <div class="mx-auto w-14 h-14 rounded-2xl bg-gSurface border border-gBorder flex items-center justify-center mb-6 shadow-sm">
+                <svg class="w-7 h-7 text-gBlue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                </svg>
+            </div>
+
+            <!-- Main Headline -->
+            <h1 class="text-[26px] sm:text-[32px] font-medium tracking-[-0.02em] leading-[1.22] text-gInk mb-3.5">
+                This link is currently reserved
+            </h1>
+
+            <!-- Supporting Text with Highlighted Email -->
+            <p class="text-[15px] sm:text-[16px] leading-[1.6] text-gMuted max-w-[420px] mx-auto mb-9">
+                Reach out at
+                <a
+                    href="mailto:playcentrix@gmail.com"
+                    class="inline-block font-medium text-gBlue hover:text-gBlue-hover hover:bg-gBlue-soft/70 px-1.5 py-0.5 rounded-md transition-colors duration-200 break-all"
+                >playcentrix@gmail.com</a>
+                for future project collaboration or any questions.
+            </p>
+
+            <!-- Action Buttons Row -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
+                <!-- Primary Pill Button: Direct Email -->
+                <a
+                    href="mailto:playcentrix@gmail.com"
+                    id="directEmailBtn"
+                    class="inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-full bg-gBlue hover:bg-gBlue-hover active:scale-[0.98] text-white text-[14px] sm:text-[15px] font-medium shadow-g-btn transition-all duration-200 cursor-pointer"
+                >
+                    <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                    </svg>
+                    <span>Direct Email</span>
+                </a>
+
+                <!-- Secondary Pill Button: Copy Email Address -->
+                <button
+                    type="button"
+                    id="copyEmailBtn"
+                    onclick="copyEmailAddress()"
+                    aria-label="Copy email address playcentrix@gmail.com"
+                    class="inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-full bg-white hover:bg-gHover active:scale-[0.98] border border-gBorder text-gInk text-[14px] sm:text-[15px] font-medium transition-all duration-200 cursor-pointer"
+                >
+                    <!-- Copy Icon (default) -->
+                    <svg id="copyIcon" class="w-[18px] h-[18px] text-gMuted transition-colors duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                        <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                    </svg>
+                    <!-- Check Icon (hidden until copied) -->
+                    <svg id="checkIcon" class="w-[18px] h-[18px] text-gGreen hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                    <span id="copyBtnText">Copy email address</span>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="mt-8 text-center">
+        <div class="inline-flex items-center gap-2 text-[12px] sm:text-[13px] text-gMuted/80">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500/80"></span>
+            <span>Available for inquiry &middot; Playcentrix</span>
+        </div>
+    </footer>
+
+    <!-- Google-style Toast Notification -->
+    <div
+        id="toast"
+        role="status"
+        aria-live="polite"
+        class="fixed bottom-6 left-1/2 -translate-x-1/2 translate-y-6 opacity-0 pointer-events-none z-50"
+    >
+        <div class="flex items-center gap-2.5 bg-[#303134] text-white text-[14px] font-medium px-5 py-3 rounded-full shadow-g-toast whitespace-nowrap">
+            <svg class="w-4 h-4 text-[#81c995]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span>Email copied to clipboard</span>
+        </div>
+    </div>
+
+    <!-- Interactive Script: Clipboard API with fallback + UI feedback -->
+    <script>
+        const EMAIL_ADDRESS = 'playcentrix@gmail.com';
+        let feedbackTimer = null;
+        let toastTimer = null;
+
+        /**
+         * Copies the email address using the modern Clipboard API,
+         * falling back to document.execCommand('copy') for restricted contexts.
+         */
+        async function copyEmailAddress() {
+            let copied = false;
+
+            if (navigator.clipboard && window.isSecureContext) {
+                try {
+                    await navigator.clipboard.writeText(EMAIL_ADDRESS);
+                    copied = true;
+                } catch (err) {
+                    copied = fallbackCopyText(EMAIL_ADDRESS);
+                }
+            } else {
+                copied = fallbackCopyText(EMAIL_ADDRESS);
+            }
+
+            if (copied) {
+                showCopiedFeedback();
+            }
+        }
+
+        /**
+         * Fallback copy method using a temporary off-screen textarea.
+         */
+        function fallbackCopyText(text) {
+            try {
+                const textarea = document.createElement('textarea');
+                textarea.value = text;
+                textarea.setAttribute('readonly', '');
+                textarea.style.position = 'fixed';
+                textarea.style.top = '-9999px';
+                textarea.style.opacity = '0';
+                document.body.appendChild(textarea);
+                textarea.select();
+                textarea.setSelectionRange(0, text.length);
+                const successful = document.execCommand('copy');
+                document.body.removeChild(textarea);
+                return successful;
+            } catch (err) {
+                console.error('Fallback copy failed:', err);
+                return false;
+            }
+        }
+
+        /**
+         * Updates the secondary button state and displays the toast notification.
+         */
+        function showCopiedFeedback() {
+            const btn = document.getElementById('copyEmailBtn');
+            const copyIcon = document.getElementById('copyIcon');
+            const checkIcon = document.getElementById('checkIcon');
+            const btnText = document.getElementById('copyBtnText');
+            const toast = document.getElementById('toast');
+
+            // Clear any existing timers to handle rapid clicks cleanly
+            clearTimeout(feedbackTimer);
+            clearTimeout(toastTimer);
+
+            // Switch button to green "Copied!" state
+            btn.classList.remove('bg-white', 'hover:bg-gHover', 'border-gBorder', 'text-gInk');
+            btn.classList.add('bg-gGreen-soft', 'border-gGreen/30', 'text-gGreen');
+            copyIcon.classList.add('hidden');
+            checkIcon.classList.remove('hidden');
+            btnText.textContent = 'Copied!';
+
+            // Show toast notification
+            toast.classList.remove('translate-y-6', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            // Revert button after 2.4 seconds
+            feedbackTimer = setTimeout(() => {
+                btn.classList.remove('bg-gGreen-soft', 'border-gGreen/30', 'text-gGreen');
+                btn.classList.add('bg-white', 'hover:bg-gHover', 'border-gBorder', 'text-gInk');
+                checkIcon.classList.add('hidden');
+                copyIcon.classList.remove('hidden');
+                btnText.textContent = 'Copy email address';
+            }, 2400);
+
+            // Hide toast after 2.6 seconds
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-6', 'opacity-0');
+            }, 2600);
+        }
+    </script>
+</body>
+</html>
